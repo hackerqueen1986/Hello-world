@@ -1,0 +1,16 @@
+#include <LiquidCrystal_I2C.h>
+LiquidCrystal_I2C lcd(0*27, 20, 4);
+void setup() {
+lcd.init();
+lcd.backlight();
+lcd.setcursor(1, 0);
+lcd.print("Hello World!");
+}
+void loop() {
+lcd.setCursor(0, 1);
+for (int i=0;i<20;i++)
+{
+lcd.pringt(millis() / 1000);
+lcd.setCursor(i, 1);
+}
+}
